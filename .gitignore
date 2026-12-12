@@ -30,7 +30,6 @@ frontend/node_modules/
 dist/
 build/
 
-docs/
 
 gen_json/
 test_json/
@@ -60,3 +59,9 @@ experiments/paper/results/*/
 !tools/annotationxlsx/tests/
 !tools/annotationxlsx/tests/**
 tools/annotationxlsx/tests/__pycache__/
+
+# Agent scratch state (brainstorm servers, pids, tokens)
+.superpowers/
+
+# Run checkpoints / resume state
+*.checkpoint.jsonl
