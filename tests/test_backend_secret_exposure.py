@@ -246,7 +246,7 @@ def test_redact_secrets_in_walks_nested_json_without_touching_other_values():
 
 
 def _load_mongo_script():
-    path = Path(__file__).resolve().parent.parent / "scripts" / "redact_mongo_secrets.py"
+    path = Path(__file__).resolve().parent.parent / "deploy" / "scripts" / "redact_mongo_secrets.py"
     spec = importlib.util.spec_from_file_location("redact_mongo_secrets", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

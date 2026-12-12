@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "smoke_test.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "deploy" / "scripts" / "smoke_test.py"
 
 
 def _load():
