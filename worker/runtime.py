@@ -218,6 +218,10 @@ class WorkerRuntime:
         executor.terminate_active_jobs()
 
     def run(self) -> dict[str, Any] | None:
+        try:
+            executor.prepare_cache_dir()
+        except OSError as exc:
+            log.warning("Could not prepare paper cache dir before jobs: %s", exc)
         self._start_heartbeat_thread()
         self._emit_heartbeat()
         if self._collect_metrics:

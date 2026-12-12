@@ -120,6 +120,18 @@ logging.basicConfig(format='%(asctime)s %(levelname).1s | %(message)s')
 log = logging.getLogger(__name__)
 log.setLevel(logging.DEBUG)
 
+def lookup_session():
+    """HTTP session for name lookups that matches the PMC paper search.
+
+    cloudscraper builds its TLS context with ssl.create_default_context(), so it
+    trusts the OS certificate store as well as certifi. Plain ``requests`` only
+    trusts certifi, which fails behind TLS-inspecting networks whose CA is in
+    the OS store only (all HPC name lookups failed with SSLError while PMC
+    search, through cloudscraper, worked).
+    """
+    return cs.create_scraper()
+
+
 # Shared request pacing for external literature/name services. The throttler is
 # intentionally simple and per-process; it prevents bursts from one run but is
 # not a distributed rate limiter.

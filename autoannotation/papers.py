@@ -56,5 +56,15 @@ class PaperManager:
             ))
         elif not os.path.isdir(dirpath):
             log.debug(f'Making subcache {name} at {dirpath}')
-            os.makedirs(dirpath)
+            # Concurrent jobs share one cache; another job may create the dir
+            # between the isdir check and here.
+            os.makedirs(dirpath, exist_ok=True)
         return dirpath
+
+    @classmethod
+    def prepare_cache_dir(cls, cache_dir):
+        """Create the whole paper-cache layout once, before any job starts."""
+        cls.init_dir(cache_dir, 'cache dir')
+        for sub in (cls.path_abstrct, cls.path_discusn, cls.path_fulltxt,
+                    cls.path_methods, cls.path_parsed, cls.path_results):
+            cls.init_dir(os.path.join(cache_dir, sub), sub)

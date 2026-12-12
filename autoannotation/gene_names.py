@@ -281,7 +281,7 @@ def lookup_locus_from_annotation_table(profile, gene_name):
 
 class NcbiGeneSource:
     def __init__(self, session=None, timeout=20):
-        self.session = session or requests
+        self.session = session or http_.lookup_session()
         self.timeout = timeout
 
     def lookup(self, profile, locus):
@@ -298,6 +298,10 @@ class NcbiGeneSource:
             search_response.raise_for_status()
             search_result = search_response.json()
         except (requests.RequestException, ValueError) as exc:
+            log.warning(
+                'NCBI gene-name lookup failed for %s: %s: %s',
+                locus, exc.__class__.__name__, redact_url_secrets(str(exc)),
+            )
             return GeneNameLookupResult(
                 gene_name=None,
                 source='ncbi_gene',
@@ -323,6 +327,10 @@ class NcbiGeneSource:
             summary_response.raise_for_status()
             summary = summary_response.json()
         except (requests.RequestException, ValueError) as exc:
+            log.warning(
+                'NCBI gene-name lookup failed for %s: %s: %s',
+                locus, exc.__class__.__name__, redact_url_secrets(str(exc)),
+            )
             return GeneNameLookupResult(
                 gene_name=None,
                 source='ncbi_gene',
@@ -349,7 +357,7 @@ class NcbiGeneSource:
 
 class UniProtSource:
     def __init__(self, session=None, timeout=20):
-        self.session = session or requests
+        self.session = session or http_.lookup_session()
         self.timeout = timeout
 
     def lookup(self, profile, locus):
@@ -365,6 +373,10 @@ class UniProtSource:
             response.raise_for_status()
             payload = response.json()
         except (requests.RequestException, ValueError) as exc:
+            log.warning(
+                'UniProt gene-name lookup failed for %s: %s: %s',
+                locus, exc.__class__.__name__, redact_url_secrets(str(exc)),
+            )
             return GeneNameLookupResult(
                 gene_name=None,
                 source='uniprot',

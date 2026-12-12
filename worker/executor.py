@@ -110,6 +110,13 @@ def terminate_active_jobs() -> None:
             pass
 
 
+def prepare_cache_dir() -> None:
+    """Create the shared paper-cache folders before jobs run in parallel."""
+    from autoannotation.papers import PaperManager
+
+    PaperManager.prepare_cache_dir(os.getenv("WORKER_CACHE_DIR", "./.cache"))
+
+
 def _run_inprocess(request: AnnotationJobRequest, annotation_main=None, progress_cb=None):
     main = annotation_main or _load_annotation_main()
     # Override paths from worker env, ignoring backend-sent paths for security.
