@@ -23,7 +23,7 @@ def test_model_config_defaults_to_gemma4_solo(monkeypatch):
 
     assert configured.MODEL_SUMMARY == ["gemma4:12b"]
     assert configured.MODEL_CONSENSUS == "qwen3:8b"
-    assert configured.MODEL_AGGREGATION == "gemma3:27b"
+    assert configured.MODEL_AGGREGATION == "gemma4:26b"
     assert configured.MODEL_REGEX == "gemma4:12b"
     assert configured.uses_section_consensus() is False
     assert configured.section_distillation_model_name() == "gemma4:12b"
@@ -106,7 +106,7 @@ def test_required_models_skips_unused_consensus_on_solo(monkeypatch):
     importlib.reload(ollama_bootstrap)
 
     required = ollama_bootstrap.required_models()
-    assert required == {"gemma4:12b", "gemma3:27b"}
+    assert required == {"gemma4:12b", "gemma4:26b"}
 
 
 def test_required_models_includes_consensus_when_multi_extractor(monkeypatch):

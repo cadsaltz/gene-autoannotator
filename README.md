@@ -102,7 +102,7 @@ Ollama defaults (production extraction is gemma4:12b alone; consensus is skipped
 
 ```bash
 ollama pull gemma4:12b
-ollama pull gemma3:27b
+ollama pull gemma4:26b
 ```
 
 For smaller annotation models:

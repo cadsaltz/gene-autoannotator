@@ -30,7 +30,7 @@ RUN mkdir -p data \
 
 ENV AUTOANNOTATION_MODEL_MODE=performance \
     AUTOANNOTATION_SUMMARY_MODELS=gemma4:12b \
-    AUTOANNOTATION_AGGREGATION_MODEL=gemma3:27b \
+    AUTOANNOTATION_AGGREGATION_MODEL=gemma4:26b \
     GO_BASIC_OBO_PATH=/app/data/go-basic.obo \
     OLLAMA_MODELS=/models \
     WORKER_CACHE_DIR=/out/cache \

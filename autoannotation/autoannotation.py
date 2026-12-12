@@ -190,6 +190,39 @@ def sections_with_evidence(section_df):
     return section_df.head(1)
 
 
+def section_evidence_context(analyzed_df, aggregation_df) -> str:
+    """Tell the aggregator what the dropped (all-null) sections implied.
+
+    Empty sections are not sent to aggregation, so state their count and the
+    papers that said nothing about the gene; annotation_notes can then still
+    report thin or off-target literature.
+    """
+    analyzed = len(analyzed_df)
+    if analyzed == 0:
+        return '- Paper sections analyzed: 0.'
+    with_evidence = int(analyzed_df['Response'].map(_has_evidence).sum())
+    lines = [
+        f'- Paper sections analyzed: {analyzed}; sections with any information about '
+        f'this gene: {with_evidence}. The other {analyzed - with_evidence} sections '
+        'contained nothing about it and are not listed below.',
+    ]
+    evidence_papers = set(aggregation_df['PmcId']) if with_evidence else set()
+    silent_papers = [
+        pmc for pmc in dict.fromkeys(analyzed_df['PmcId']) if pmc not in evidence_papers
+    ]
+    if silent_papers:
+        lines.append(
+            '- Selected papers with no information about this gene in any analyzed '
+            f'section: {", ".join(str(pmc) for pmc in silent_papers)}'
+        )
+    if with_evidence == 0:
+        lines.append(
+            '- No analyzed section contained target information; the section below is '
+            'shown only to anchor the output format.'
+        )
+    return '\n'.join(lines)
+
+
 def run_paper_annotation_pass(
     gene,
     name,
@@ -343,6 +376,9 @@ def run_paper_annotation_pass(
     )
 
     aggregation_df = sections_with_evidence(section_distillation_filtered_df)
+    literature_context = literature_context + '\n' + section_evidence_context(
+        section_distillation_filtered_df, aggregation_df,
+    )
 
     gene_distillation = None
     if len(aggregation_df) >= 1:

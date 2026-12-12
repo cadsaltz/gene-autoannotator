@@ -37,3 +37,22 @@ def test_identity_fields_alone_do_not_count_as_evidence():
 
 def test_empty_frame_passes_through():
     assert len(sections_with_evidence(_df([]))) == 0
+
+
+def test_evidence_context_keeps_the_no_information_signal():
+    from autoannotation.autoannotation import section_evidence_context
+
+    analyzed = _df([EMPTY, FULL, EMPTY, EMPTY])
+    analyzed.loc[:, "PmcId"] = ["PMC10", "PMC10", "PMC20", "PMC30"]
+    text = section_evidence_context(analyzed, sections_with_evidence(analyzed))
+    assert "Paper sections analyzed: 4; sections with any information about this gene: 1" in text
+    assert "PMC20, PMC30" in text and "PMC10," not in text
+
+
+def test_evidence_context_when_nothing_was_found():
+    from autoannotation.autoannotation import section_evidence_context
+
+    analyzed = _df([EMPTY, EMPTY])
+    text = section_evidence_context(analyzed, sections_with_evidence(analyzed))
+    assert "sections with any information about this gene: 0" in text
+    assert "No analyzed section contained target information" in text

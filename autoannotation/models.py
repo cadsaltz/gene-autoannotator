@@ -9,13 +9,14 @@ import os
 #
 # Production performance extraction is a single model (gemma4:12b). With one
 # extractor, section consensus is skipped and the extractor JSON is used as
-# the section distillation. Lite/nano keep a multi-extractor stack for
+# the section distillation. Aggregation (gemma4:26b) combines sections
+# across papers; GO ranking reuses the extractor. Lite/nano keep a multi-extractor stack for
 # infrastructure tests; AUTOANNOTATION_SUMMARY_MODELS can restore a crowd.
 # === Performance models ===
 PERF_MODELS = {
     'summary': ['gemma4:12b'],
     'consensus': 'qwen3:8b',
-    'aggregation': 'gemma3:27b',
+    'aggregation': 'gemma4:26b',
 }
 
 # === Lite models (~4GB total) ===

@@ -31,9 +31,9 @@ const TRADEOFFS = [
   {
     title: "Speed versus accuracy: model modes",
     points: [
-      "The default performance mode uses mid-size open-weight models: qwen3:14b, gemma3:12b, and mistral-nemo:12b as extractors, qwen3:8b for consensus, and gemma3:27b for aggregation.",
+      "The default performance mode uses open-weight Gemma 4 models: gemma4:12b reads each excerpt (one extractor, no consensus step) and ranks GO terms, and gemma4:26b combines the evidence across papers into the final annotation.",
       "The lite mode swaps in much smaller models (about 4 GB in total) that run faster on modest hardware but produce lower-quality annotations. A nano mode exists only for infrastructure testing.",
-      "The mode is set by the operator on the compute workers, not chosen per job. Reading every excerpt with several models is the main reason jobs are slow.",
+      "The mode is set by the operator on the compute workers, not chosen per job. Reading every excerpt is the main reason jobs are slow.",
     ],
   },
   {
