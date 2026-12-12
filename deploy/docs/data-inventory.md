@@ -64,7 +64,7 @@ and it still lets an admin match a deletion request by eye.
   `current` values), `search_text`, `updated_at`. **No user id or email.**
   Written when a job completes, whoever submitted it. Documents written
   before key redaction may contain NCBI API keys inside request URLs until
-  `scripts/redact_mongo_secrets.py --apply` has run (launch runbook step 5).
+  `deploy/scripts/redact_mongo_secrets.py --apply` has run (launch runbook step 5).
 - `control_plane_backups`: a `.tar.gz` of a consistent copy of the whole SQLite
   file (every table above) plus the profile files; metadata `created_at`,
   `app_version`, `db_bytes`.
@@ -188,7 +188,7 @@ printing values.
 |--------|-----------------|----------|
 | `WORKER_API_TOKEN` | Server `deploy/compose/backend.env`; HPC `dispatcher.env` and the `worker.run.env` that `WORKER_RUN_ENV_FILE` points to; other workers' `worker.env` (`/etc/gene-autoannotator/worker.env` for systemd installs) | Worker and dispatcher calls (`Authorization: Bearer`) |
 | `RESEND_API_KEY` | `backend.env` | Sending sign-in codes and admin alerts |
-| Mongo read-write user | `MONGO_URI` in `backend.env`; also the shell that runs `scripts/redact_mongo_secrets.py` | Annotation writes, backups, restore |
+| Mongo read-write user | `MONGO_URI` in `backend.env`; also the shell that runs `deploy/scripts/redact_mongo_secrets.py` | Annotation writes, backups, restore |
 | Mongo read-only user | `MONGO_URI` in `deploy/compose/frontend.env` | Annotation pages (direct reads of `annotations`) |
 | `NCBI_API_KEY` (alias `ENTREZ_API_KEY`) | Workers: `worker.env` / `worker.run.env`; optionally `backend.env` (gene-name lookups during validation) | NCBI E-utilities rate limits |
 | GHCR pull token (classic PAT, `read:packages` only) | `docker login ghcr.io` as root on the server (`/root/.docker/config.json`); `apptainer registry login` on the HPC login node | Pulling private images; not needed if the packages are public |

@@ -11,14 +11,15 @@ Operator-facing how-to for tools in this repo. Package READMEs cover design deta
 5. [validate](#validate)
 6. [ortholog_lookup](#ortholog_lookup)
 7. [compareannotations](#compareannotations)
-8. [goresolve](#goresolve-go-term-resolution)
-9. [Backend (public job queue)](#backend-public-job-queue)
-10. [Passwordless accounts](#passwordless-accounts)
-11. [Worker (`serve` / `run` / `bench`)](#worker-serve--run--bench)
-12. [Dispatcher + Slurm (HPC)](#dispatcher--slurm-hpc)
-13. [Frontend](#frontend)
-14. [End-to-end setup recipes](#end-to-end-setup-recipes)
-15. [Advanced / scripts](#advanced--scripts)
+8. [annotationxlsx](#annotationxlsx-comparison-spreadsheets)
+9. [goresolve (GO term resolution)](#goresolve-go-term-resolution)
+10. [Backend (public job queue)](#backend-public-job-queue)
+11. [Passwordless accounts](#passwordless-accounts)
+12. [Worker (`serve` / `run` / `bench`)](#worker-serve--run--bench)
+13. [Dispatcher + Slurm (HPC)](#dispatcher--slurm-hpc)
+14. [Frontend](#frontend)
+15. [End-to-end setup recipes](#end-to-end-setup-recipes)
+16. [Advanced / scripts](#advanced--scripts)
 
 ---
 
@@ -60,7 +61,7 @@ hospital network is required for compute.
 the live job queue.
 
 Deeper deploy notes: `docs/deploy-cloud-backend-hpc-dispatcher.md`.  
-Design: `docs/superpowers/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md`.  
+Design: `docs/design/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md`.  
 Rollback tag (pre-redesign stack): `pre-cloud-hpc-redesign-2026-08-24`.
 
 ### How Slurm fits (plain English)
@@ -172,9 +173,9 @@ python -m autoannotation Rv0001
 Fetches and ranks PMC papers for a target **without** running LLM annotation. Use to debug relevance / selection.
 
 ```bash
-python get_papers.py --profile mtb-h37rv --locus Rv0001
-python get_papers.py --profile mtb-h37rv --locus Rv0001 --json-out name_query_results.json
-python get_papers.py --profile tcruzi-clbrener --locus TcCLB.503799.4 --name TcUBP1 --top 15
+python -m tools.get_papers --profile mtb-h37rv --locus Rv0001
+python -m tools.get_papers --profile mtb-h37rv --locus Rv0001 --json-out papers_Rv0001.json
+python -m tools.get_papers --profile tcruzi-clbrener --locus TcCLB.503799.4 --name TcUBP1 --top 15
 ```
 
 ### Useful flags
@@ -248,8 +249,8 @@ Exit code `0` if a top hit was found, `1` otherwise.
 Scores a generated annotation JSON against a trusted reference.
 
 ```bash
-python -m compareannotations trust_json/trust_Rv0001.json gen_json/gen_Rv0001.json
-python -m compareannotations -v path/to/trusted.json path/to/generated.json
+python -m tools.compareannotations trust_json/trust_Rv0001.json gen_json/gen_Rv0001.json
+python -m tools.compareannotations -v path/to/trusted.json path/to/generated.json
 ```
 
 ### Useful flags
@@ -261,6 +262,35 @@ python -m compareannotations -v path/to/trusted.json path/to/generated.json
 | `-v` / `--verbose` | Per-step debug logging |
 
 Needs local ML / optional Ollama for some scorers; set `GO_BASIC_OBO_PATH` for richer functional-category comparison.
+
+---
+
+## annotationxlsx (comparison spreadsheets)
+
+Write generated annotations and TriTrypDB records into one `.xlsx` with identical columns so a curator can compare row by row.
+
+```bash
+python -m tools.annotationxlsx json --input ~/Downloads/tbrucei-treu927-ge10-results_20261022.zip \
+  --workbook ~/Downloads/tbrucei_annotation_comparison.xlsx
+
+python -m tools.annotationxlsx veupath --workbook ~/Downloads/tbrucei_annotation_comparison.xlsx
+```
+
+`--workbook` is optional (default `annotation_comparison.xlsx` in the current directory). If the file exists, the named sheet is replaced and other sheets are left alone.
+
+### Useful flags
+
+| Flag | Subcommand | Purpose | Default |
+|------|------------|---------|---------|
+| `--input` | `json` | JSON file, directory, or zip | required |
+| `--workbook` | both | `.xlsx` to create or append | `annotation_comparison.xlsx` |
+| `--sheet` | both | Sheet name to write | `generated` / `veupathdb` |
+| `--zip` | `veupath` | Results zip if no generated sheet | newest `~/Downloads/tbrucei*.zip` |
+| `--order-from-sheet` | `veupath` | Sheet whose `gene_id` column sets row order | `generated` |
+
+Columns: `gene_id`, `name`, `function`, `functional_category`, `drug_susc_impact`, `infection_impact`, `go_terms`. VEuPathDB fills `name` (gene symbol), `function` (product description), and `go_terms`; other biology fields stay empty.
+
+Needs network access to `https://tritrypdb.org` for `veupath`. `.xls` paths are rejected.
 
 ---
 
@@ -289,7 +319,7 @@ cd /path/to/gene-autoannotator
 source .venv/bin/activate   # or your project venv
 
 # Full Gene Ontology (~50 MB) — required for real runs
-./scripts/download_go_basic_obo.sh
+./deploy/scripts/download_go_basic_obo.sh
 # writes data/go-basic.obo
 
 # Ollama must be running for LLM ranking (server pin: 0.33.1)
@@ -920,12 +950,12 @@ For real SCRI validation, prefer a one-line wrapper that logs argv instead of
 
 ## Advanced / scripts
 
-### `run_pipeline.py`
+### `tools/run_pipeline.py`
 
 Manual MTB benchmark harness: fixed gene list, compare vs trusted JSON, append scores to `pipeline_scores.jsonl`. No credentials or Google client libraries required. Not the normal app entry point.
 
 ```bash
-python -m run_pipeline 2>&1 | tee log.txt
+python -m tools.run_pipeline 2>&1 | tee log.txt
 ```
 
 ### `python -m worker.job_main`
@@ -940,20 +970,20 @@ python -m worker.job_main --request-file /path/to/AnnotationJobRequest.json
 |------|---------|
 | `--request-file` | **Required.** Path to JSON `AnnotationJobRequest` |
 
-### `scripts/download_go_basic_obo.sh`
+### `deploy/scripts/download_go_basic_obo.sh`
 
 Downloads full GO basic OBO to `data/go-basic.obo`.
 
 ```bash
-./scripts/download_go_basic_obo.sh
+./deploy/scripts/download_go_basic_obo.sh
 ```
 
-### `scripts/profile_job_memory.py`
+### `deploy/scripts/profile_job_memory.py`
 
 Samples host memory while a real backend job runs (sizing aid).
 
 ```bash
-python scripts/profile_job_memory.py \
+python deploy/scripts/profile_job_memory.py \
   --backend-url http://127.0.0.1:8000 \
   --token "$WORKER_API_TOKEN" \
   --profile mtb-h37rv \
@@ -973,19 +1003,19 @@ python scripts/profile_job_memory.py \
 | `--recover-log` | Rebuild report from existing `memory.log` (no new job) | — |
 | `--job-id` | Job id when recovering | — |
 
-### `scripts/investigate_ortholog_pipeline.py`
+### `tools/orthologs/investigate_ortholog_pipeline.py`
 
 Diagnostic: ortholog vs target PubMed retrieval (no LLM). Hard-coded MTB gene list; run with no args:
 
 ```bash
-python scripts/investigate_ortholog_pipeline.py
+python tools/orthologs/investigate_ortholog_pipeline.py
 ```
 
-### `scripts/ortholog_paper_counts.py`
+### `tools/orthologs/ortholog_paper_counts.py`
 
 Lightweight ortholog vs target raw PMC hit counts (hits NCBI). Optional positional loci; default MTB set if none given:
 
 ```bash
-python scripts/ortholog_paper_counts.py
-python scripts/ortholog_paper_counts.py Rv0001 Rv3407
+python tools/orthologs/ortholog_paper_counts.py
+python tools/orthologs/ortholog_paper_counts.py Rv0001 Rv3407
 ```

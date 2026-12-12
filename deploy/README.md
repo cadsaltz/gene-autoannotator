@@ -22,7 +22,7 @@ shared `.env`) stays for LAN/dev use and is what the Raspberry Pi runs today.
 | `docs/launch-runbook.md` | Launch day: DNS, Resend, Atlas, cutover or new server, redaction, smoke checklist |
 | `docs/data-inventory.md` | What is stored where, who sees it, retention, account deletion, secrets and rotation |
 | `docs/abuse-runbook.md` | Floods, suspensions, limits, token rotation |
-| `../scripts/smoke_test.py` | End-to-end smoke test against any deployment (see the launch runbook) |
+| `scripts/smoke_test.py` | End-to-end smoke test against any deployment (see the launch runbook) |
 
 The real env files (`deploy/compose/*.env`) are gitignored. Every command
 below passes `-p`: the old stack runs as compose project `compose` (the

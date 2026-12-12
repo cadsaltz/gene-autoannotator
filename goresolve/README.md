@@ -37,7 +37,7 @@ curl -L -o data/go-basic.obo http://purl.obolibrary.org/obo/go/go-basic.obo
 Or use the helper script from the repo root:
 
 ```bash
-./scripts/download_go_basic_obo.sh
+./deploy/scripts/download_go_basic_obo.sh
 ```
 
 Override the OBO path with `GO_BASIC_OBO_PATH` (default: `data/go-basic.obo`).

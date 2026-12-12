@@ -22,16 +22,26 @@ Main generated fields are `gene_id`, `name`, `function`, `functional_category`, 
 
 ## Repo Map
 
+Prod annotation pipeline (top-level so Docker, Slurm, and systemd paths stay stable):
+
 - `autoannotation/`: core Python pipeline, organism profiles, PMC retrieval, LLM prompts, metadata, and CLI.
+- `goresolve/`: GO term resolution for generated functions.
 - `backend/`: FastAPI control plane, SQLite job queue, local JSON organism profiles, optional MongoDB annotation history/search, and pull-based worker API.
 - `frontend/`: Next.js UI for job submission, profile management, queue monitoring, and direct MongoDB annotation search/review.
 - `dispatcher/`: SCRI/scrontab entry point that peeks at backend queue depth and submits at most one Slurm worker-run at a time.
 - `worker/`: Pull-based annotation compute in persistent `serve`, one-shot `run`, and local `bench` modes.
-- `compareannotations/`: trusted-vs-generated scoring tools using exact matching, GO/category graph logic, embeddings/NLI, and an Ollama judge.
+- `shared/`: contracts and helpers shared by backend and worker.
+- `deploy/`: Docker images, Compose stack, Slurm/systemd units, ops scripts (`deploy/scripts/`), and worker-bench batches (`deploy/batches/`).
+- `data/profiles/`: organism profile JSON. `data/reference/` holds reference tables; `data/tbrucei/` holds the TREU927 gene list and paper ranking.
 - `tests/`: mostly deterministic unit/API tests; some model-style tests require local model dependencies.
-- `gen_json/`, `trust_json/`, `test_json/`: generated examples, trusted annotation fixtures, and small comparison fixtures.
-- `run_pipeline.py`: manual benchmark script for a fixed MTB gene list; appends scores to `pipeline_scores.jsonl`.
-- `get_papers.py`: diagnostic CLI for paper retrieval/ranking without running LLM annotation.
+
+Related tools and research (not part of the prod pipeline):
+
+- `tools/`: standalone programs that use the pipeline; see [`tools/README.md`](tools/README.md).
+- `experiments/`: paper experiments (runners, configs, fixtures, analysis).
+- `docs/`: deployment guides, batch formats, and `docs/design/` (historical plans/specs).
+
+Local runtime output (gitignored): `gen_json/` (generated annotations; also the Slurm worker-run default), `.cache/`, `bench_out*/`.
 
 ## Web Architecture
 
@@ -54,7 +64,7 @@ rollback deployment path. The production Compose stack (Caddy, split env
 files, staging, migration from the Pi stack, update cron) is documented in
 [`deploy/README.md`](deploy/README.md). Runbooks:
 [launch day](deploy/docs/launch-runbook.md) (with the deployment smoke test,
-`scripts/smoke_test.py`), [data inventory, retention, and
+`deploy/scripts/smoke_test.py`), [data inventory, retention, and
 secrets](deploy/docs/data-inventory.md), and [abuse](deploy/docs/abuse-runbook.md).
 
 ## Dependencies
@@ -88,14 +98,11 @@ npm install
 cp .env.example .env.local
 ```
 
-Ollama defaults:
+Ollama defaults (production extraction is gemma4:12b alone; consensus is skipped):
 
 ```bash
-ollama pull mistral-nemo:12b
-ollama pull llama3:8b
-ollama pull gemma3:12b
-ollama pull phi4:14b
-ollama pull qwen2.5:7b-instruct
+ollama pull gemma4:12b
+ollama pull gemma3:27b
 ```
 
 For smaller annotation models:
@@ -113,7 +120,7 @@ ollama pull phi3:3.8b
 Useful environment variables:
 
 - `AUTOANNOTATION_MODEL_MODE=performance|lite`
-- `AUTOANNOTATION_SUMMARY_MODELS=model1,model2,model3`
+- `AUTOANNOTATION_SUMMARY_MODELS=gemma4:12b` (comma-separated; one model skips section consensus)
 - `AUTOANNOTATION_CONSENSUS_MODEL=model`
 - `AUTOANNOTATION_AGGREGATION_MODEL=model`
 - `AUTOANNOTATION_OLLAMA_KEEP_ALIVE=-1` (or `forever`) keeps models loaded indefinitely; `0` (default outside bench) unloads after each call; `5m` keeps warm for five minutes.
@@ -131,8 +138,8 @@ Local/generated assets:
 - `gen_json/` stores generated annotation JSON.
 - `backend/jobs.sqlite3` stores queued/completed web jobs and is ignored by git.
 - `frontend/.env.local` stores Next.js server configuration such as `MONGO_URI` for annotation reads and is ignored by git.
-- `Mycobacterium_tuberculosis_H37Rv_txt_v5.txt` is referenced for MTB annotation-table gene names but is not committed.
-- `pipeline_scores.jsonl`, `completed_genes.txt`, and `error_log.txt` are local `run_pipeline.py` run artifacts (gitignored).
+- `data/reference/Mycobacterium_tuberculosis_H37Rv_txt_v5.txt` is the MTB annotation table used for gene-name fixtures.
+- `pipeline_scores.jsonl`, `completed_genes.txt`, and `error_log.txt` are local `tools/run_pipeline.py` run artifacts (gitignored).
 - `creds/` remains gitignored for any local secrets; it is not required by the benchmark harness.
 
 ## Usage
@@ -161,7 +168,7 @@ locus.
 Inspect paper retrieval/ranking:
 
 ```bash
-python get_papers.py --profile mtb-h37rv --locus Rv0001 --json-out name_query_results.json
+python -m tools.get_papers --profile mtb-h37rv --locus Rv0001 --json-out papers_Rv0001.json
 ```
 
 Generate one annotation from the CLI:
@@ -195,7 +202,12 @@ ssh -L 3000:127.0.0.1:3000 -L 8000:127.0.0.1:8000 user@server
 Compare generated output to trusted JSON:
 
 ```bash
-python -m compareannotations trust_json/trust_Rv0001.json gen_json/gen_Rv0001.json
+python -m tools.compareannotations trust_json/trust_Rv0001.json gen_json/gen_Rv0001.json
+```
+
+```bash
+python -m tools.annotationxlsx json --input path/to/gen_json_or.zip --workbook comparison.xlsx
+python -m tools.annotationxlsx veupath --workbook comparison.xlsx
 ```
 
 Run tests:
@@ -232,7 +244,7 @@ Some comparison/model tests may need HuggingFace model downloads and local Ollam
 - API request paths such as `cache_dir` and `output_dir` are trusted server paths.
 - MongoDB is optional; if unavailable to FastAPI, jobs can complete but completed annotations will not be saved to MongoDB. Profile CRUD uses local files and does not require MongoDB. If MongoDB is unavailable to the Next.js server, annotation search/review will not work even if FastAPI is online.
 - Literature parsing handles common top-level PMC/JATS sections and may miss nested or unusual section layouts.
-- Relevance scoring is heuristic and should be tuned with `get_papers.py` plus tests.
+- Relevance scoring is heuristic and should be tuned with `tools/get_papers.py` plus tests.
 - LLM validation checks JSON shape and gene identity, not factual correctness.
 - Comparison scoring is useful for benchmarking but depends on local ML/Ollama models and can be slow.
 - Some local assets and credentials are intentionally not committed.

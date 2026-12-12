@@ -122,7 +122,7 @@ squeue -u $USER
 
 ## Job file format (JSONL)
 
-One `AnnotationJobRequest` JSON object per line. This is **not** the simple one-locus-per-line format from `batch_formats.txt`.
+One `AnnotationJobRequest` JSON object per line. This is **not** the simple one-locus-per-line format from [`batch-formats.md`](batch-formats.md).
 
 ```json
 {"profile":"mtb-h37rv","locus":"Rv0001","allow_online_name_lookup":false}

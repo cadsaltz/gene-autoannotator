@@ -186,7 +186,7 @@ def _load_genes_for_profile(
 ) -> dict[str, GeneRecord]:
     profile_id = _resolve_profile_id(profile_id)
     if profile_id == 'mtb-h37rv':
-        table_path = repo_root / 'Mycobacterium_tuberculosis_H37Rv_txt_v5.txt'
+        table_path = repo_root / 'data' / 'reference' / 'Mycobacterium_tuberculosis_H37Rv_txt_v5.txt'
         records = _load_mtb_genes(table_path)
     elif profile_id == 'ecoli-k12-mg1655':
         cache_path = repo_root / 'experiments/paper/fixtures/gene_sets/ecoli_k12_mg1655_kegg_genes.json'
