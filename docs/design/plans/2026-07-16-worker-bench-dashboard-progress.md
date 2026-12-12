@@ -1,6 +1,5 @@
 # Worker Bench Dashboard + Job Progress Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add reusable structured job progress from the annotation pipeline, and a live in-place bench dashboard (jobs + hardware) with verbose logs redirected to a file.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Python 3, pydantic (`shared/`), `rich.Live`, stdlib `/proc` + `nvidia-smi` CLI, pytest.
 
-**Spec:** `docs/superpowers/specs/2026-07-16-worker-bench-dashboard-progress-design.md`
+**Spec:** `docs/design/specs/2026-07-16-worker-bench-dashboard-progress-design.md`
 
 ## Global Constraints
 
@@ -572,7 +571,7 @@ Run: `pytest tests/test_job_progress.py tests/test_annotation_progress.py tests/
 
 ```bash
 git add worker/README.md
-git add -f docs/deploy-worker-bench-hpc.md docs/superpowers/specs/2026-07-16-worker-bench-dashboard-progress-design.md docs/superpowers/plans/2026-07-16-worker-bench-dashboard-progress.md
+git add -f docs/deploy-worker-bench-hpc.md docs/design/specs/2026-07-16-worker-bench-dashboard-progress-design.md docs/design/plans/2026-07-16-worker-bench-dashboard-progress.md
 git commit -m "$(cat <<'EOF'
 Document bench dashboard and structured job progress.
 

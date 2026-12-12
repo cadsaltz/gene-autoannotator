@@ -4,7 +4,6 @@ __pycache__/**
 .venv/
 .env
 .env.local
-./superpowers
 worker.env
 dispatcher.env
 worker.run.env
@@ -60,8 +59,6 @@ experiments/paper/results/*/
 !tools/annotationxlsx/tests/**
 tools/annotationxlsx/tests/__pycache__/
 
-# Agent scratch state (brainstorm servers, pids, tokens)
-.superpowers/
 
 # Run checkpoints / resume state
 *.checkpoint.jsonl

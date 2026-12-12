@@ -1,6 +1,5 @@
 # Cloud Backend + HPC Dispatcher Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Evolve the LAN coordinator stack into a single public backend job queue with pull-only laptop `serve` and HPC dispatcher → `worker run`, without forking a second web architecture.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** FastAPI + SQLite (backend), Next.js (frontend), Python worker (serve / run / bench), Slurm + scrontab + Docker (HPC), optional MongoDB (annotations).
 
-**Design spec:** `docs/superpowers/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md`  
+**Design spec:** `docs/design/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md`  
 **Rollback tag:** `pre-cloud-hpc-redesign-2026-08-24`  
 **Branch:** `redesign/cloud-backend-hpc-dispatcher`
 
@@ -47,7 +46,7 @@
 ### Task 1: Document freeze + env alias layer
 
 **Files:**
-- Create: `docs/superpowers/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md` (already drafted — verify committed)
+- Create: `docs/design/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md` (already drafted — verify committed)
 - Modify: `coordinator/api.py` (startup log lines for public URL)
 - Modify: `worker/client.py` (read `BACKEND_URL` then `COORDINATOR_URL`)
 - Modify: `frontend/lib/api.js` and `frontend/.env.example`
@@ -108,7 +107,7 @@ Expected: PASS
 - [ ] **Step 6: Commit**
 
 ```bash
-git add docs/superpowers/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md \
+git add docs/design/specs/2026-08-24-cloud-backend-hpc-dispatcher-design.md \
   worker/env_urls.py worker/client.py frontend/lib/api.js frontend/.env.example \
   coordinator.env.example tests/test_backend_url_alias.py
 git commit -m "$(cat <<'EOF'
@@ -439,7 +438,7 @@ BACKEND_URL=http://127.0.0.1:8000 WORKER_API_TOKEN=dev python -m worker run --cl
 git checkout pre-cloud-hpc-redesign-2026-08-24
 ```
 
-- [ ] **Step 4: Record results in `.superpowers/sdd/` or PR description**
+- [ ] **Step 4: Record results in the PR description**
 
 ---
 

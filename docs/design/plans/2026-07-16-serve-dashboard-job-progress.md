@@ -1,6 +1,5 @@
 # Serve Dashboard + Coordinator/Frontend Job Progress Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add the live terminal dashboard to `worker serve`, persist structured job progress on the coordinator via `PATCH /jobs/{id}/progress` (not heartbeats), and show phase + `n/m` sections on Jobs page tiles.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Python worker/coordinator, pydantic contracts, SQLite job store, Next.js JobWorkspace.
 
-**Spec:** `docs/superpowers/specs/2026-07-16-serve-dashboard-job-progress-design.md`
+**Spec:** `docs/design/specs/2026-07-16-serve-dashboard-job-progress-design.md`
 
 ## Global Constraints
 
@@ -381,7 +380,7 @@ EOF
 **Files:**
 - Modify: `worker/README.md` (serve dashboard + progress debounce)
 - Modify: `docs/deploy-worker-bench-hpc.md` only if needed; add a short note in worker README for serve TTY
-- Force-add design/plan under `docs/superpowers/`
+- Force-add design/plan under `docs/design/`
 
 - [ ] **Step 1: Document serve dashboard flags and that progress uses PATCH not heartbeat**
 - [ ] **Step 2: Run suites**
@@ -397,8 +396,8 @@ npm test -- JobWorkspace
 
 ```bash
 git add worker/README.md
-git add -f docs/superpowers/specs/2026-07-16-serve-dashboard-job-progress-design.md \
-  docs/superpowers/plans/2026-07-16-serve-dashboard-job-progress.md
+git add -f docs/design/specs/2026-07-16-serve-dashboard-job-progress-design.md \
+  docs/design/plans/2026-07-16-serve-dashboard-job-progress.md
 git commit -m "$(cat <<'EOF'
 Document serve dashboard and job progress to coordinator/frontend.
 

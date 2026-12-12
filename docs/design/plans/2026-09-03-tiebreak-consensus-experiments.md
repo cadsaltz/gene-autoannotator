@@ -1,6 +1,5 @@
 # Tie-break Consensus Experiments Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Implement the approved tie-break suite: expand constructed fixtures via subagents (dummy extractor responses from expected + majority/minority briefs), add a general consensus prompt helper, and ship one thin runner that writes the paper artifact contract for `tiebreak-nonsense` and `tiebreak-non-nonsense`.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Python 3.11+, existing `autoannotation.consensus` / `autoannotation.llms`, PyYAML, pytest, Ollama (live consensus model for non-dry runs).
 
-**Design spec:** `docs/superpowers/specs/2026-09-03-tiebreak-consensus-experiments-design.md`
+**Design spec:** `docs/design/specs/2026-09-03-tiebreak-consensus-experiments-design.md`
 
 ## Global Constraints
 

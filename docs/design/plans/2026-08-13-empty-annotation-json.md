@@ -1,8 +1,7 @@
 # Empty Annotation JSON Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Spec:** `docs/superpowers/specs/2026-08-13-empty-annotation-json-design.md`
+> **Spec:** `docs/design/specs/2026-08-13-empty-annotation-json-design.md`
 
 **Goal:** Persist JSON for every zero-paper target job; seed a blank target annotation so the existing ortholog relevance gate can still run.
 

@@ -87,7 +87,7 @@ Module docstring / header comment should describe local JSONL logging, not Googl
 - Remove the “additionally requires Google client libraries…” install block.
 - Configuration / local assets: remove “`creds/` is only needed for Google Sheets”; keep a short note that `creds/` is gitignored if still listed, or drop that bullet if it becomes empty of purpose beyond ignore.
 
-**Upstream PR queue** (`docs/superpowers/specs/2026-07-21-upstream-pr-queue-design.md`)
+**Upstream PR queue** (`docs/design/specs/2026-07-21-upstream-pr-queue-design.md`)
 
 - UP-02 notes: no Google Sheets/creds dependency; scores go to `pipeline_scores.jsonl`.
 - Global exclude already covers `.env` / credentials; no change required beyond the UP-02 note.

@@ -1,8 +1,7 @@
 # Router Model Memory Cache Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Spec:** `docs/superpowers/specs/2026-08-11-router-model-memory-cache-design.md`
+> **Spec:** `docs/design/specs/2026-08-11-router-model-memory-cache-design.md`
 
 **Goal:** Make the worker router treat VRAM+RAM as an LRU model weight cache (evict idle models only when space is needed; skip pre-warm unless the full stack fits) so overflow machines stop crashing during warm-all.
 
@@ -594,7 +593,7 @@ git commit -m "feat(worker): prewarm only when full model stack fits cache budge
 **Files:**
 - Modify: `USAGE.md` (bench keep-alive / warm notes — brief)
 - Modify: `worker/README.md` (cache + MAX_LOADED behavior)
-- Modify: `docs/superpowers/specs/2026-08-11-router-model-memory-cache-design.md` only if implementation drift needs a one-line note
+- Modify: `docs/design/specs/2026-08-11-router-model-memory-cache-design.md` only if implementation drift needs a one-line note
 
 - [ ] **Step 1: Update operator docs** to state: overflow machines skip pre-warm; router cache loads/evicts via Ollama unload API; budget is 90% VRAM+RAM capped by `WORKER_MODEL_MEMORY_BUDGET_GB`.
 

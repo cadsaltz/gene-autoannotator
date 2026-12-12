@@ -1,6 +1,5 @@
 # Consensus Arms Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build experiment-only post-processors and runners that score arms A / B / B-ref / C / D against labeled needles, producing one spreadsheet per arm, so a crowd decision step can be compared to gemma4:12b alone without touching production deployment code.
 

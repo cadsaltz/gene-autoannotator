@@ -1,6 +1,5 @@
 # Worker Bench Docker + Slurm Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship a Hub-publishable worker-bench Docker image, headless bench bootstrap fixes, a host wrapper script, and an example Slurm `sbatch` so performance-mode batches can run on the HPC GPU nodes without reimaging for each job file.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Docker, Ollama official image, Python 3, Bash, Slurm `sbatch`, Docker Hub (or compatible registry).
 
-**Spec:** `docs/superpowers/specs/2026-07-14-worker-bench-docker-slurm-design.md`
+**Spec:** `docs/design/specs/2026-07-14-worker-bench-docker-slurm-design.md`
 
 ---
 

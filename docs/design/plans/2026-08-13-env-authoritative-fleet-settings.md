@@ -1,8 +1,7 @@
 # Env-Authoritative Fleet Settings Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Spec:** `docs/superpowers/specs/2026-08-13-env-authoritative-fleet-settings-design.md`
+> **Spec:** `docs/design/specs/2026-08-13-env-authoritative-fleet-settings-design.md`
 
 **Goal:** Make operator fleet knobs env-file truth (no tier/runtime invent-or-override), and add `AUTOANNOTATION_SECTION_CHUNKING` so operators can restore July-style full-section prompts for context A/B tests.
 

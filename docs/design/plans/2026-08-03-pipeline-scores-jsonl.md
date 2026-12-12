@@ -1,8 +1,7 @@
 # Pipeline Scores JSONL Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Spec:** `docs/superpowers/specs/2026-08-03-pipeline-scores-jsonl-design.md`
+> **Spec:** `docs/design/specs/2026-08-03-pipeline-scores-jsonl-design.md`
 
 **Goal:** Replace Google Sheets score logging in `run_pipeline.py` with local `pipeline_scores.jsonl`, clean docs/ignore, and update open UP-02 PR #3.
 
@@ -28,7 +27,7 @@
 | `tests/test_run_pipeline_scores.py` | Create | Unit test for JSONL append |
 | `.gitignore` | Modify | Ignore pipeline run artifacts |
 | `README.md` | Modify | Drop Google Sheets/creds docs |
-| `docs/superpowers/specs/2026-07-21-upstream-pr-queue-design.md` | Modify | UP-02 note: no Sheets |
+| `docs/design/specs/2026-07-21-upstream-pr-queue-design.md` | Modify | UP-02 note: no Sheets |
 | `.worktrees/UP-02-compareannotations/run_pipeline.py` | Modify | Same JSONL end-state as master |
 | `.worktrees/UP-02-compareannotations/.gitignore` | Modify | Ignore run artifacts (+ keep `creds/` if useful) |
 
@@ -325,7 +324,7 @@ EOF
 ### Task 3: Queue note + UP-02 PR #3 sync
 
 **Files:**
-- Modify: `docs/superpowers/specs/2026-07-21-upstream-pr-queue-design.md` (on master; force-add if `docs/` is ignored)
+- Modify: `docs/design/specs/2026-07-21-upstream-pr-queue-design.md` (on master; force-add if `docs/` is ignored)
 - Modify: `.worktrees/UP-02-compareannotations/run_pipeline.py`
 - Modify: `.worktrees/UP-02-compareannotations/.gitignore`
 
@@ -335,7 +334,7 @@ EOF
 
 - [ ] **Step 1: Update UP-02 notes in the queue doc on master**
 
-In `docs/superpowers/specs/2026-07-21-upstream-pr-queue-design.md`, under `### UP-02 — Add annotation comparison scoring harness`, update **Notes** (and leave Status `open`) to state there is no Google Sheets/creds dependency and scores go to `pipeline_scores.jsonl`. Example notes text:
+In `docs/design/specs/2026-07-21-upstream-pr-queue-design.md`, under `### UP-02 — Add annotation comparison scoring harness`, update **Notes** (and leave Status `open`) to state there is no Google Sheets/creds dependency and scores go to `pipeline_scores.jsonl`. Example notes text:
 
 ```markdown
 - **Notes:** Do not upstream large generated JSON corpora. Stacked on UP-01. `run_pipeline.py` appends scores to local `pipeline_scores.jsonl` (no Google Sheets/service-account dependency).
@@ -344,7 +343,7 @@ In `docs/superpowers/specs/2026-07-21-upstream-pr-queue-design.md`, under `### U
 - [ ] **Step 2: Commit queue note on master**
 
 ```bash
-git add -f docs/superpowers/specs/2026-07-21-upstream-pr-queue-design.md
+git add -f docs/design/specs/2026-07-21-upstream-pr-queue-design.md
 git commit -m "$(cat <<'EOF'
 docs: note UP-02 uses local JSONL scores, not Sheets
 

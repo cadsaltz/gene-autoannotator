@@ -1,6 +1,5 @@
 # Tiered Model Residency Policy Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Choose residency mode from how many models fit (largest-first): one-at-a-time, multi-model cache, or full warm stack — and stop forcing `keep_alive=-1`; honor env/`OLLAMA_FLEET_KEEP_ALIVE` (e.g. `5m`). Dashboard residency comes from `ollama ps` behind an easy kill-switch.
 
@@ -139,7 +138,7 @@ EOF
 **Files:**
 - Modify: `worker/router/server.py` (remove `chat_kwargs["keep_alive"] = -1` when cache present)
 - Modify/create tests under `tests/` covering handler keep_alive from env
-- Modify: `docs/superpowers/specs/2026-08-11-router-model-memory-cache-design.md` (note superseded keep_alive rule) — short amendment paragraph
+- Modify: `docs/design/specs/2026-08-11-router-model-memory-cache-design.md` (note superseded keep_alive rule) — short amendment paragraph
 
 - [ ] **Step 1: Write failing test** — with model_cache attached, chat kwargs keep_alive remains `5m` (or env value), not `-1`.
 

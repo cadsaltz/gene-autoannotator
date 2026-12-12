@@ -1,8 +1,7 @@
 # Section Excerpt Chunking Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Spec:** `docs/superpowers/specs/2026-08-12-section-excerpt-chunking-design.md`
+> **Spec:** `docs/design/specs/2026-08-12-section-excerpt-chunking-design.md`
 
 **Goal:** Deterministically split oversized paper section excerpts (default 10k characters) into paragraph- then sentence-packed chunks so each chunk runs the existing 3-extractor + consensus path without LLM summarization.
 

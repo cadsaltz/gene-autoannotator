@@ -1,6 +1,5 @@
 # Frontend Redesign Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Re-skin the Next.js frontend on Untitled UI foundations with light/dark/system themes, and rebuild the annotations page as a full-width two-pane layout.
 
@@ -8,8 +7,8 @@
 
 **Tech Stack:** Next.js 16 App Router (plain JS, React 19), Tailwind CSS v4, `next/font/google`, `node --test` source and unit tests, ESLint (`eslint-config-next`).
 
-**Spec:** `docs/superpowers/specs/2026-09-29-frontend-redesign-design.md`.
-**Visual reference:** `docs/superpowers/specs/2026-09-29-frontend-redesign/annotations-redesign.html` (open in a browser; `?theme=dark` shows dark mode).
+**Spec:** `docs/design/specs/2026-09-29-frontend-redesign-design.md`.
+**Visual reference:** `docs/design/specs/2026-09-29-frontend-redesign/annotations-redesign.html` (open in a browser; `?theme=dark` shows dark mode).
 
 ## Global Constraints
 
