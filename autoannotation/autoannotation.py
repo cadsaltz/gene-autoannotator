@@ -155,6 +155,41 @@ def _resolve_profile_from_catalog(profile_id, *, profile_config=None, ortholog_c
     return organisms.resolve_profile(profile_id)
 
 
+_IDENTITY_KEYS = frozenset({'gene_id', 'rv_id', 'name'})
+
+
+def _has_evidence(response) -> bool:
+    """True when a section response states anything beyond the stamped identity."""
+    try:
+        parsed = json.loads(response)
+    except (TypeError, ValueError):
+        return True  # leave malformed handling to the aggregator as before
+    if not isinstance(parsed, dict):
+        return True
+    return any(
+        value not in (None, '', [], {})
+        for key, value in parsed.items()
+        if key not in _IDENTITY_KEYS
+    )
+
+
+def sections_with_evidence(section_df):
+    """Drop all-null section responses before aggregation.
+
+    Most sections of a well-studied gene's papers say nothing about it, and
+    sending every empty response can push the aggregation prompt past the
+    model context (output truncated -> invalid JSON -> job failure). When no
+    section has evidence, keep one empty response so the gene still gets a
+    stored "nothing found" annotation, as before.
+    """
+    if len(section_df) == 0:
+        return section_df
+    mask = section_df['Response'].map(_has_evidence)
+    if mask.any():
+        return section_df.loc[mask, :]
+    return section_df.head(1)
+
+
 def run_paper_annotation_pass(
     gene,
     name,
@@ -307,21 +342,23 @@ def run_paper_annotation_pass(
         min_papers=pmc.DEFAULT_MIN_PAPERS,
     )
 
+    aggregation_df = sections_with_evidence(section_distillation_filtered_df)
+
     gene_distillation = None
-    if len(section_distillation_filtered_df) >= 1:
+    if len(aggregation_df) >= 1:
         def _relevance_for_pmc_label(pmc_label):
             pmc_id = str(pmc_label).removeprefix('PMC')
             record = relevance_by_pmc_id.get(pmc_id)
             return record.score if record is not None else None
 
-        relevance_scores = section_distillation_filtered_df['PmcId'].map(_relevance_for_pmc_label)
+        relevance_scores = aggregation_df['PmcId'].map(_relevance_for_pmc_label)
         _emit_progress(
             progress_cb, evidence_mode, 'aggregating',
             sections_done=sections_done, sections_total=sections_total,
         )
         gene_distillation, _duration_sec = llm_handler.get_llm_aggregate_json(
-            section_distillation_filtered_df['Response'],
-            section_distillation_filtered_df['PMID'],
+            aggregation_df['Response'],
+            aggregation_df['PMID'],
             model=MODEL_AGGREGATION,
             literature_context=literature_context,
             relevance_scores=relevance_scores.tolist(),
