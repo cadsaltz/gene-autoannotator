@@ -1,7 +1,7 @@
 """
 run with:
 
-python -m run_pipeline 2>&1 | tee log.txt
+python -m tools.run_pipeline 2>&1 | tee log.txt
 
 """
 

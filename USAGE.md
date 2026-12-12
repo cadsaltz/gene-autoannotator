@@ -173,9 +173,9 @@ python -m autoannotation Rv0001
 Fetches and ranks PMC papers for a target **without** running LLM annotation. Use to debug relevance / selection.
 
 ```bash
-python get_papers.py --profile mtb-h37rv --locus Rv0001
-python get_papers.py --profile mtb-h37rv --locus Rv0001 --json-out name_query_results.json
-python get_papers.py --profile tcruzi-clbrener --locus TcCLB.503799.4 --name TcUBP1 --top 15
+python -m tools.get_papers --profile mtb-h37rv --locus Rv0001
+python -m tools.get_papers --profile mtb-h37rv --locus Rv0001 --json-out papers_Rv0001.json
+python -m tools.get_papers --profile tcruzi-clbrener --locus TcCLB.503799.4 --name TcUBP1 --top 15
 ```
 
 ### Useful flags
@@ -950,12 +950,12 @@ For real SCRI validation, prefer a one-line wrapper that logs argv instead of
 
 ## Advanced / scripts
 
-### `run_pipeline.py`
+### `tools/run_pipeline.py`
 
 Manual MTB benchmark harness: fixed gene list, compare vs trusted JSON, append scores to `pipeline_scores.jsonl`. No credentials or Google client libraries required. Not the normal app entry point.
 
 ```bash
-python -m run_pipeline 2>&1 | tee log.txt
+python -m tools.run_pipeline 2>&1 | tee log.txt
 ```
 
 ### `python -m worker.job_main`

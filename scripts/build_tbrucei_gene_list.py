@@ -21,7 +21,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from get_papers import extract_uniprot_gene_name, normalize_tbrucei_locus
+from tools.get_papers import extract_uniprot_gene_name, normalize_tbrucei_locus
 
 NCBI_FEATURE_TABLE_URL = (
     "https://ftp.ncbi.nlm.nih.gov/genomes/refseq/protozoa/Trypanosoma_brucei/"

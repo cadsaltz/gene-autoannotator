@@ -37,7 +37,7 @@ echo "Checkpoint: $CHECKPOINT"
 echo "Cooldown: ${COOLDOWN}s"
 "$PYTHON" -c "from autoannotation.http_ import resolve_ncbi_api_key; assert resolve_ncbi_api_key(), 'NCBI API key not visible to Python'"
 
-exec "$PYTHON" get_papers.py \
+exec "$PYTHON" -m tools.get_papers \
   --profile tbrucei-treu927 \
   --genes-file "$GENES" \
   --rank-out "$OUT" \

@@ -31,8 +31,8 @@ Main generated fields are `gene_id`, `name`, `function`, `functional_category`, 
 - `annotationxlsx/`: CLI that writes generated-annotation and TriTrypDB sheets into one `.xlsx` for row-by-row comparison.
 - `tests/`: mostly deterministic unit/API tests; some model-style tests require local model dependencies.
 - `gen_json/`, `trust_json/`, `test_json/`: generated examples, trusted annotation fixtures, and small comparison fixtures.
-- `run_pipeline.py`: manual benchmark script for a fixed MTB gene list; appends scores to `pipeline_scores.jsonl`.
-- `get_papers.py`: diagnostic CLI for paper retrieval/ranking without running LLM annotation.
+- `tools/run_pipeline.py`: manual benchmark script for a fixed MTB gene list; appends scores to `pipeline_scores.jsonl`.
+- `tools/get_papers.py`: diagnostic CLI for paper retrieval/ranking without running LLM annotation.
 
 ## Web Architecture
 
@@ -129,8 +129,8 @@ Local/generated assets:
 - `gen_json/` stores generated annotation JSON.
 - `backend/jobs.sqlite3` stores queued/completed web jobs and is ignored by git.
 - `frontend/.env.local` stores Next.js server configuration such as `MONGO_URI` for annotation reads and is ignored by git.
-- `Mycobacterium_tuberculosis_H37Rv_txt_v5.txt` is referenced for MTB annotation-table gene names but is not committed.
-- `pipeline_scores.jsonl`, `completed_genes.txt`, and `error_log.txt` are local `run_pipeline.py` run artifacts (gitignored).
+- `data/reference/Mycobacterium_tuberculosis_H37Rv_txt_v5.txt` is the MTB annotation table used for gene-name fixtures.
+- `pipeline_scores.jsonl`, `completed_genes.txt`, and `error_log.txt` are local `tools/run_pipeline.py` run artifacts (gitignored).
 - `creds/` remains gitignored for any local secrets; it is not required by the benchmark harness.
 
 ## Usage
@@ -159,7 +159,7 @@ locus.
 Inspect paper retrieval/ranking:
 
 ```bash
-python get_papers.py --profile mtb-h37rv --locus Rv0001 --json-out name_query_results.json
+python -m tools.get_papers --profile mtb-h37rv --locus Rv0001 --json-out papers_Rv0001.json
 ```
 
 Generate one annotation from the CLI:
@@ -235,7 +235,7 @@ Some comparison/model tests may need HuggingFace model downloads and local Ollam
 - API request paths such as `cache_dir` and `output_dir` are trusted server paths.
 - MongoDB is optional; if unavailable to FastAPI, jobs can complete but completed annotations will not be saved to MongoDB. Profile CRUD uses local files and does not require MongoDB. If MongoDB is unavailable to the Next.js server, annotation search/review will not work even if FastAPI is online.
 - Literature parsing handles common top-level PMC/JATS sections and may miss nested or unusual section layouts.
-- Relevance scoring is heuristic and should be tuned with `get_papers.py` plus tests.
+- Relevance scoring is heuristic and should be tuned with `tools/get_papers.py` plus tests.
 - LLM validation checks JSON shape and gene identity, not factual correctness.
 - Comparison scoring is useful for benchmarking but depends on local ML/Ollama models and can be slow.
 - Some local assets and credentials are intentionally not committed.
