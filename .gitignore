@@ -37,12 +37,9 @@ trust_json/
 bench_outputs/
 bench_out/
 reports/
-tests/*
-# Paper experiment unit tests live under experiments/ (root tests/ stays ignored).
+tests/__pycache__/
 !experiments/paper/tests/
 !experiments/paper/tests/**
-!tests/test_model_config.py
-!tests/test_ollama_version.py
 experiments/paper/tests/__pycache__/
 
 # Live/dry-run experiment outputs stay local.

@@ -14,7 +14,10 @@ from shared.job_progress import JobProgressEvent
 from shared.redact import redact_url_secrets
 from worker import executor
 
-PERMANENT_ERROR_MARKERS = ("locus_schema_mismatch", "profile or organism", "name or locus")
+NO_ANNOTATION_ERROR = "no_annotation_produced"
+PERMANENT_ERROR_MARKERS = (
+    "locus_schema_mismatch", "profile or organism", "name or locus", NO_ANNOTATION_ERROR,
+)
 
 log = logging.getLogger(__name__)
 
@@ -315,11 +318,39 @@ class WorkerRuntime:
                     self._jobs_failed += 1
                 self._metrics_record_job_done(job_id, wall_ms=wall_ms, failed=True)
             else:
+                if not isinstance(result, dict):
+                    # The annotator returns None when no section survived
+                    # filtering (nothing to aggregate). Reporting that as a
+                    # completion sends result=null, which the backend rejects
+                    # with 422; fail the job with a readable reason instead.
+                    error = (
+                        f"{NO_ANNOTATION_ERROR}: the pipeline finished without an "
+                        "annotation (no usable section evidence after filtering)"
+                    )
+                    log.warning("Failed job %s after %dms: %s", job_id, wall_ms, error)
+                    self._report_failure(job_id, error, retryable=False)
+                    self._metrics_record_job_done(job_id, wall_ms=wall_ms, failed=True)
+                    continue
                 log.info("Completed job %s in %dms", job_id, wall_ms)
-                self._job_source.on_complete(job_id, result)
+                try:
+                    self._job_source.on_complete(job_id, result)
+                except Exception as exc:  # noqa: BLE001 - never let one job kill the worker.
+                    error = redact_url_secrets(f"backend rejected completion: {exc}")
+                    log.error("Could not complete job %s: %s", job_id, error)
+                    self._report_failure(job_id, error, retryable=False)
+                    self._metrics_record_job_done(job_id, wall_ms=wall_ms, failed=True)
+                    continue
                 with self._jobs_lock:
                     self._jobs_completed += 1
                 self._metrics_record_job_done(job_id, wall_ms=wall_ms, failed=False)
+
+    def _report_failure(self, job_id: str, error: str, *, retryable: bool) -> None:
+        try:
+            self._job_source.on_fail(job_id, error, retryable)
+        except Exception as exc:  # noqa: BLE001 - lease expiry will requeue it.
+            log.error("Could not report failure for job %s: %s", job_id, exc)
+        with self._jobs_lock:
+            self._jobs_failed += 1
 
     def _maybe_warn_stalled_jobs(self) -> None:
         if not self._active_jobs:

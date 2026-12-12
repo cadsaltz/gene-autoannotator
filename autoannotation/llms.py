@@ -750,7 +750,13 @@ class LlmHandler:
                     if has_locus_regex and not re.fullmatch(locus_ptrn, gene_id):
                         return False
             name = gene_info.get('name', '')
-            if relaxed_name:
+            # With an expected gene, gene_id/name were stamped from the job's
+            # own identity (stamp_supplied_identity), not produced by the
+            # model, so only require a non-empty name. Supplied names are
+            # often product descriptions with spaces ("Aurora kinase 1") that
+            # the symbol-style pattern below would reject, discarding every
+            # section and skipping aggregation.
+            if relaxed_name or expected_gene is not None:
                 if not isinstance(name, str) or not name.strip():
                     return False
             elif not re.fullmatch(name_ptrn, name):

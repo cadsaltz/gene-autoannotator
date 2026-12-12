@@ -25,3 +25,12 @@ def background_loops_disabled(monkeypatch):
     monkeypatch.setenv("ALERT_CHECK_SECONDS", "0")
     monkeypatch.setenv("BACKUP_INTERVAL_SECONDS", "0")
     monkeypatch.setenv("JOB_RETENTION_DAYS", "0")
+
+
+# Worker bootstrap persists settings to worker.env. Without this, tests that
+# run the real ensure_worker_env() overwrite the developer's repo-root
+# worker.env with fixture values (BACKEND_URL=https://backend.example, ...).
+# Tests that need a specific env file still override WORKER_ENV_FILE.
+@pytest.fixture(autouse=True)
+def isolated_worker_env_file(monkeypatch, tmp_path):
+    monkeypatch.setenv("WORKER_ENV_FILE", str(tmp_path / "worker.env.test"))
