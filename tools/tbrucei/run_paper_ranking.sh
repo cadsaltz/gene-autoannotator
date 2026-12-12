@@ -3,11 +3,11 @@
 # Search-only by default. Do not pass --score-relevance for the full 11k run.
 set -euo pipefail
 
-REPO="${REPO:-/home/caden/sch/gene-autoannotator}"
+REPO="${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 PYTHON="${PYTHON:-/home/caden/venv/bin/python}"
-GENES="${GENES:-$REPO/data/tbrucei_treu927_genes.csv}"
-OUT_DIR="${OUT_DIR:-$REPO/data/tbrucei_paper_ranking}"
-OUT="${OUT:-$OUT_DIR/tbrucei_paper_ranking.csv}"
+GENES="${GENES:-$REPO/data/tbrucei/treu927_genes.csv}"
+OUT_DIR="${OUT_DIR:-$REPO/data/tbrucei}"
+OUT="${OUT:-$OUT_DIR/paper_ranking.csv}"
 CHECKPOINT="${CHECKPOINT:-$OUT.checkpoint.jsonl}"
 COOLDOWN="${COOLDOWN:-0.25}"
 LIMIT_ARGS=()

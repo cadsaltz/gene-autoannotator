@@ -1,8 +1,8 @@
 import pytest
 import requests
 
-from annotationxlsx.errors import AnnotationXlsxError
-from annotationxlsx.tritrypdb import BASE_URL, MAX_IN_FLIGHT, fetch_rows, record_to_row
+from tools.annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.tritrypdb import BASE_URL, MAX_IN_FLIGHT, fetch_rows, record_to_row
 
 
 class FakeResponse:
@@ -166,8 +166,8 @@ def test_fetch_rows_caps_requested_workers(monkeypatch):
         def submit(self, function, *args):
             return ImmediateFuture(function(*args))
 
-    monkeypatch.setattr('annotationxlsx.tritrypdb.ThreadPoolExecutor', CapturingExecutor)
-    monkeypatch.setattr('annotationxlsx.tritrypdb.as_completed', lambda futures: futures)
+    monkeypatch.setattr('tools.annotationxlsx.tritrypdb.ThreadPoolExecutor', CapturingExecutor)
+    monkeypatch.setattr('tools.annotationxlsx.tritrypdb.as_completed', lambda futures: futures)
 
     rows = fetch_rows(
         [f'gene-{index}' for index in range(8)],

@@ -13,12 +13,12 @@ import json
 from pathlib import Path
 
 PROFILE_ID = "tbrucei-treu927"
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = Path("deploy/batches/tbrucei-treu927-ge10-papers.jsonl")
 _RANKING_CANDIDATES = (
     Path("/data/tbrucei_paper_ranking/tbrucei_paper_ranking.csv"),
     Path("/data/tbrucei_paper_ranking.csv"),
-    _REPO_ROOT / "data" / "tbrucei_paper_ranking" / "tbrucei_paper_ranking.csv",
+    _REPO_ROOT / "data" / "tbrucei" / "paper_ranking.csv",
 )
 
 

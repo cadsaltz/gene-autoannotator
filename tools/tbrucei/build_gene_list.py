@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 from urllib.request import urlopen
 
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
@@ -114,7 +114,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--output",
-        default="data/tbrucei_treu927_genes.csv",
+        default="data/tbrucei/treu927_genes.csv",
         help="Output CSV path (locus,name)",
     )
     parser.add_argument(

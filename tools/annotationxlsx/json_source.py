@@ -5,7 +5,7 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.errors import AnnotationXlsxError
 
 
 @dataclass

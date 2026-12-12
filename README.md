@@ -22,17 +22,26 @@ Main generated fields are `gene_id`, `name`, `function`, `functional_category`, 
 
 ## Repo Map
 
+Prod annotation pipeline (top-level so Docker, Slurm, and systemd paths stay stable):
+
 - `autoannotation/`: core Python pipeline, organism profiles, PMC retrieval, LLM prompts, metadata, and CLI.
+- `goresolve/`: GO term resolution for generated functions.
 - `backend/`: FastAPI control plane, SQLite job queue, local JSON organism profiles, optional MongoDB annotation history/search, and pull-based worker API.
 - `frontend/`: Next.js UI for job submission, profile management, queue monitoring, and direct MongoDB annotation search/review.
 - `dispatcher/`: SCRI/scrontab entry point that peeks at backend queue depth and submits at most one Slurm worker-run at a time.
 - `worker/`: Pull-based annotation compute in persistent `serve`, one-shot `run`, and local `bench` modes.
-- `compareannotations/`: trusted-vs-generated scoring tools using exact matching, GO/category graph logic, embeddings/NLI, and an Ollama judge.
-- `annotationxlsx/`: CLI that writes generated-annotation and TriTrypDB sheets into one `.xlsx` for row-by-row comparison.
+- `shared/`: contracts and helpers shared by backend and worker.
+- `deploy/`: Docker images, Compose stack, Slurm/systemd units, ops scripts (`deploy/scripts/`), and worker-bench batches (`deploy/batches/`).
+- `data/profiles/`: organism profile JSON. `data/reference/` holds reference tables; `data/tbrucei/` holds the TREU927 gene list and paper ranking.
 - `tests/`: mostly deterministic unit/API tests; some model-style tests require local model dependencies.
-- `gen_json/`, `trust_json/`, `test_json/`: generated examples, trusted annotation fixtures, and small comparison fixtures.
-- `tools/run_pipeline.py`: manual benchmark script for a fixed MTB gene list; appends scores to `pipeline_scores.jsonl`.
-- `tools/get_papers.py`: diagnostic CLI for paper retrieval/ranking without running LLM annotation.
+
+Related tools and research (not part of the prod pipeline):
+
+- `tools/`: standalone programs that use the pipeline; see [`tools/README.md`](tools/README.md).
+- `experiments/`: paper experiments (runners, configs, fixtures, analysis).
+- `docs/`: deployment guides, batch formats, and `docs/design/` (historical plans/specs).
+
+Local runtime output (gitignored): `gen_json/` (generated annotations; also the Slurm worker-run default), `.cache/`, `bench_out*/`.
 
 ## Web Architecture
 
@@ -55,7 +64,7 @@ rollback deployment path. The production Compose stack (Caddy, split env
 files, staging, migration from the Pi stack, update cron) is documented in
 [`deploy/README.md`](deploy/README.md). Runbooks:
 [launch day](deploy/docs/launch-runbook.md) (with the deployment smoke test,
-`scripts/smoke_test.py`), [data inventory, retention, and
+`deploy/scripts/smoke_test.py`), [data inventory, retention, and
 secrets](deploy/docs/data-inventory.md), and [abuse](deploy/docs/abuse-runbook.md).
 
 ## Dependencies
@@ -193,12 +202,12 @@ ssh -L 3000:127.0.0.1:3000 -L 8000:127.0.0.1:8000 user@server
 Compare generated output to trusted JSON:
 
 ```bash
-python -m compareannotations trust_json/trust_Rv0001.json gen_json/gen_Rv0001.json
+python -m tools.compareannotations trust_json/trust_Rv0001.json gen_json/gen_Rv0001.json
 ```
 
 ```bash
-python -m annotationxlsx json --input path/to/gen_json_or.zip --workbook comparison.xlsx
-python -m annotationxlsx veupath --workbook comparison.xlsx
+python -m tools.annotationxlsx json --input path/to/gen_json_or.zip --workbook comparison.xlsx
+python -m tools.annotationxlsx veupath --workbook comparison.xlsx
 ```
 
 Run tests:

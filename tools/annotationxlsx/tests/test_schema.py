@@ -1,4 +1,4 @@
-from annotationxlsx.schema import (
+from tools.annotationxlsx.schema import (
     COLUMNS,
     EXCEL_CELL_LIMIT,
     annotation_to_row,

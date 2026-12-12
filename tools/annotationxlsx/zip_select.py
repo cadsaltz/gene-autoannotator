@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.errors import AnnotationXlsxError
 
 DATE_TOKEN = re.compile(r'(\d{8})')
 

@@ -57,6 +57,6 @@ experiments/paper/results/*/
 /.hpc-update.lock
 /run_log.txt
 
-!annotationxlsx/tests/
-!annotationxlsx/tests/**
-annotationxlsx/tests/__pycache__/
+!tools/annotationxlsx/tests/
+!tools/annotationxlsx/tests/**
+tools/annotationxlsx/tests/__pycache__/

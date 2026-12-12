@@ -3,9 +3,9 @@ from pathlib import Path
 import pytest
 from openpyxl import Workbook, load_workbook
 
-from annotationxlsx.errors import AnnotationXlsxError
-from annotationxlsx.schema import COLUMNS, empty_row
-from annotationxlsx.workbook import gene_ids_from_sheet, require_xlsx, write_sheet
+from tools.annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.schema import COLUMNS, empty_row
+from tools.annotationxlsx.workbook import gene_ids_from_sheet, require_xlsx, write_sheet
 
 
 def test_require_xlsx_rejects_xls(tmp_path: Path):

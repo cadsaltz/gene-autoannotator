@@ -6,8 +6,8 @@ reads these documents directly from MongoDB.
 
 Usage (from the repo root, with MONGO_URI or MONGODB_URI set):
 
-    .venv/bin/python scripts/redact_mongo_secrets.py           # dry run
-    .venv/bin/python scripts/redact_mongo_secrets.py --apply   # rewrite docs
+    .venv/bin/python deploy/scripts/redact_mongo_secrets.py           # dry run
+    .venv/bin/python deploy/scripts/redact_mongo_secrets.py --apply   # rewrite docs
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from shared.redact import redact_secrets_in  # noqa: E402
 

@@ -60,7 +60,7 @@ Related: [data inventory, retention, and secrets](data-inventory.md),
 
    ```bash
    export WORKER_API_TOKEN="$(grep '^WORKER_API_TOKEN=' deploy/compose/backend.staging.env | cut -d= -f2-)"
-   python3 scripts/smoke_test.py http://<pi-lan-ip>:8080 \
+   python3 deploy/scripts/smoke_test.py http://<pi-lan-ip>:8080 \
      --otp-command "docker compose -p gaa-staging -f deploy/compose/docker-compose.prod.yml --env-file deploy/compose/compose.staging.env logs --no-log-prefix backend" \
      --i-understand-this-creates-accounts
    ```
@@ -222,20 +222,20 @@ frontend`); anything created on the server in between stays only there.
 
 Old annotation documents can contain the NCBI API key inside request URLs,
 and the frontend reads those documents directly. Run
-`scripts/redact_mongo_secrets.py` with the backend's read-write `MONGO_URI`:
+`deploy/scripts/redact_mongo_secrets.py` with the backend's read-write `MONGO_URI`:
 first a dry run, then `--apply` while no jobs are completing (on /admin,
 running is 0), then confirm that a second dry run reports 0. The script is not
 in the image, so pipe it into the backend container, which has `MONGO_URI`
 and pymongo:
 
 ```bash
-$DC exec -T -u app backend python - < scripts/redact_mongo_secrets.py           # dry run: lists affected ids
-$DC exec -T -u app backend python - --apply < scripts/redact_mongo_secrets.py   # rewrites them
-$DC exec -T -u app backend python - < scripts/redact_mongo_secrets.py           # must print "0 document(s) contain api_key= values"
+$DC exec -T -u app backend python - < deploy/scripts/redact_mongo_secrets.py           # dry run: lists affected ids
+$DC exec -T -u app backend python - --apply < deploy/scripts/redact_mongo_secrets.py   # rewrites them
+$DC exec -T -u app backend python - < deploy/scripts/redact_mongo_secrets.py           # must print "0 document(s) contain api_key= values"
 ```
 
 (From a laptop checkout instead: `MONGO_URI='<read-write URI>' .venv/bin/python
-scripts/redact_mongo_secrets.py`, with your IP in Atlas Network Access.)
+deploy/scripts/redact_mongo_secrets.py`, with your IP in Atlas Network Access.)
 
 Then rotate the NCBI API key (data-inventory.md, "Rotation"): new key in
 the NCBI account, update `worker.run.env` on the HPC, any `worker.env`, and
@@ -265,7 +265,7 @@ means something:
 
 ```bash
 export WORKER_API_TOKEN=<the production token>
-python3 scripts/smoke_test.py https://<domain> --otp-prompt --admin-login \
+python3 deploy/scripts/smoke_test.py https://<domain> --otp-prompt --admin-login \
   --i-understand-this-creates-accounts
 ```
 

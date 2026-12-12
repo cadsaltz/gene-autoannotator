@@ -4,18 +4,18 @@ import argparse
 import sys
 from pathlib import Path
 
-from annotationxlsx.errors import AnnotationXlsxError
-from annotationxlsx.json_source import load_annotations
-from annotationxlsx.schema import annotation_to_row
-from annotationxlsx.tritrypdb import fetch_rows
-from annotationxlsx.workbook import gene_ids_from_sheet, require_xlsx, write_sheet
-from annotationxlsx.zip_select import select_tbrucei_zip
+from tools.annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.json_source import load_annotations
+from tools.annotationxlsx.schema import annotation_to_row
+from tools.annotationxlsx.tritrypdb import fetch_rows
+from tools.annotationxlsx.workbook import gene_ids_from_sheet, require_xlsx, write_sheet
+from tools.annotationxlsx.zip_select import select_tbrucei_zip
 
 DEFAULT_WORKBOOK = 'annotation_comparison.xlsx'
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog='annotationxlsx')
+    parser = argparse.ArgumentParser(prog='python -m tools.annotationxlsx')
     sub = parser.add_subparsers(dest='command', required=True)
 
     json_p = sub.add_parser('json', help='Write a sheet from generated annotation JSON')

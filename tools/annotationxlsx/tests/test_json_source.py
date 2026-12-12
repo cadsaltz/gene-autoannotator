@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from annotationxlsx.errors import AnnotationXlsxError
-from annotationxlsx.json_source import load_annotations
+from tools.annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.json_source import load_annotations
 
 
 def _write_json(path: Path, payload: dict) -> Path:

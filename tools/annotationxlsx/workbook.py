@@ -9,8 +9,8 @@ from openpyxl.styles import Alignment, Font
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.exceptions import InvalidFileException
 
-from annotationxlsx.errors import AnnotationXlsxError
-from annotationxlsx.schema import COLUMNS, truncate_cell
+from tools.annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.schema import COLUMNS, truncate_cell
 
 WRAP = Alignment(wrap_text=True, vertical='top')
 HEADER_FONT = Font(bold=True)

@@ -38,7 +38,7 @@ jobs:
             --deselect tests/test_gene_names.py::test_annotation_table_lookup_locus_case_insensitive_unique \
             --deselect tests/test_gene_names.py::test_annotation_table_lookup_locus_ambiguous \
             --deselect tests/test_gene_names.py::test_annotation_table_lookup_locus_by_locus_column_case_insensitive
-      - run: python -m pytest annotationxlsx/tests -q
+      - run: python -m pytest tools/annotationxlsx/tests -q
 
   frontend:
     runs-on: ubuntu-latest

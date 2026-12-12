@@ -5,8 +5,8 @@ from typing import Callable
 
 import requests
 
-from annotationxlsx.errors import AnnotationXlsxError
-from annotationxlsx.schema import empty_row, format_go_terms, format_string
+from tools.annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.schema import empty_row, format_go_terms, format_string
 
 BASE_URL = 'https://tritrypdb.org/tritrypdb/service'
 SEARCH_PATH = (

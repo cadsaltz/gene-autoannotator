@@ -29,17 +29,17 @@ Examples::
 
     # Pi staging (run on the Pi; sign-in codes come from the console email log)
     export WORKER_API_TOKEN="$(grep '^WORKER_API_TOKEN=' deploy/compose/backend.staging.env | cut -d= -f2-)"
-    python3 scripts/smoke_test.py http://<pi-lan-ip>:8080 \\
+    python3 deploy/scripts/smoke_test.py http://<pi-lan-ip>:8080 \\
       --otp-command "docker compose -p gaa-staging -f deploy/compose/docker-compose.prod.yml \\
         --env-file deploy/compose/compose.staging.env logs --no-log-prefix backend" \\
       --i-understand-this-creates-accounts
 
     # Production (codes arrive by email; type them when asked)
-    python3 scripts/smoke_test.py https://<domain> --otp-prompt --admin-login \\
+    python3 deploy/scripts/smoke_test.py https://<domain> --otp-prompt --admin-login \\
       --i-understand-this-creates-accounts
 
     # Local uvicorn + next start (see deploy/docs/launch-runbook.md)
-    python3 scripts/smoke_test.py http://127.0.0.1:3000 --worker-url http://127.0.0.1:8000 \\
+    python3 deploy/scripts/smoke_test.py http://127.0.0.1:3000 --worker-url http://127.0.0.1:8000 \\
       --otp-log-file /tmp/backend.log --complete-with-fake-result --no-mongo \\
       --i-understand-this-creates-accounts
 

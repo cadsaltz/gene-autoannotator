@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from annotationxlsx.errors import AnnotationXlsxError
-from annotationxlsx.zip_select import select_tbrucei_zip
+from tools.annotationxlsx.errors import AnnotationXlsxError
+from tools.annotationxlsx.zip_select import select_tbrucei_zip
 
 
 def test_dated_filename_wins_over_newer_mtime(tmp_path: Path):

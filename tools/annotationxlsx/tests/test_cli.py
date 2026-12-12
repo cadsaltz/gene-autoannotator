@@ -4,8 +4,8 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from annotationxlsx.__main__ import main
-from annotationxlsx.schema import COLUMNS, empty_row
+from tools.annotationxlsx.__main__ import main
+from tools.annotationxlsx.schema import COLUMNS, empty_row
 
 
 def _ann(gene_id: str, **fields) -> dict:
@@ -79,8 +79,8 @@ def test_json_missing_input_is_hard_fail(tmp_path: Path):
 
 
 def test_veupath_appends_using_generated_order(tmp_path: Path, monkeypatch):
-    from annotationxlsx import __main__ as cli
-    from annotationxlsx.workbook import write_sheet
+    from tools.annotationxlsx import __main__ as cli
+    from tools.annotationxlsx.workbook import write_sheet
 
     workbook = tmp_path / 'cmp.xlsx'
     write_sheet(workbook, 'generated', [empty_row('B'), empty_row('A')])
@@ -106,7 +106,7 @@ def test_veupath_appends_using_generated_order(tmp_path: Path, monkeypatch):
 
 
 def test_veupath_zip_fallback_sorted(tmp_path: Path, monkeypatch):
-    from annotationxlsx import __main__ as cli
+    from tools.annotationxlsx import __main__ as cli
 
     zip_path = tmp_path / 'tbrucei_20261022.zip'
     with zipfile.ZipFile(zip_path, 'w') as handle:
@@ -127,9 +127,9 @@ def test_veupath_zip_fallback_sorted(tmp_path: Path, monkeypatch):
 
 
 def test_veupath_http_failure_does_not_write(tmp_path: Path, monkeypatch):
-    from annotationxlsx import __main__ as cli
-    from annotationxlsx.errors import AnnotationXlsxError
-    from annotationxlsx.workbook import write_sheet
+    from tools.annotationxlsx import __main__ as cli
+    from tools.annotationxlsx.errors import AnnotationXlsxError
+    from tools.annotationxlsx.workbook import write_sheet
 
     workbook = tmp_path / 'cmp.xlsx'
     write_sheet(workbook, 'generated', [empty_row('A')])
@@ -144,8 +144,8 @@ def test_veupath_http_failure_does_not_write(tmp_path: Path, monkeypatch):
 
 
 def test_veupath_warns_for_missing_gene(tmp_path: Path, monkeypatch, capsys):
-    from annotationxlsx import __main__ as cli
-    from annotationxlsx.workbook import write_sheet
+    from tools.annotationxlsx import __main__ as cli
+    from tools.annotationxlsx.workbook import write_sheet
 
     workbook = tmp_path / 'cmp.xlsx'
     write_sheet(workbook, 'generated', [empty_row('missing')])

@@ -84,7 +84,7 @@ GENES = [
 
 def main():
     from autoannotation.__main__ import main as annotate
-    from compareannotations.__main__ import main as compare
+    from tools.compareannotations.__main__ import main as compare
 
     completed_genes = load_completed_genes()
     # completed_genes.txt makes long benchmark runs resumable after model/API
